@@ -1,0 +1,54 @@
+<script>
+  // === НАСТРОЙКИ ===
+  const BOT_TOKEN = "8566389322:AAEIssOnaOcXx4GC70Ydxlx3xqS7_McHGMc"; // <--- вставь сюда свой токен
+  const CHAT_ID = "ВАШ_TELEGRAM_ID"; // <--- вставь свой ID (например 123456789)
+  const API_URL = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+
+  // Обработка формы
+  async function handleContact(e) {
+    e.preventDefault();
+
+    
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const course = document.getElementById('course').value;
+    const msg = document.getElementById('msg').value.trim();
+
+    if (!name || !phone) {
+      alert('Пожалуйста, укажите имя и телефон.');
+      return;
+    }
+
+    const text = `
+📩 <b>Новая заявка с сайта American Dream Osh</b>
+👤 Имя: ${name}
+📞 Телефон: ${phone}
+📧 Email: ${email || '—'}
+📚 Курс: ${course || 'Не выбран'}
+📝 Сообщение: ${msg || '—'}
+    `;
+
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: CHAT_ID,
+          text: text,
+          parse_mode: "HTML"
+        })
+      });
+
+      if (response.ok) {
+        alert('✅ Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в Telegram.');
+        e.target.reset();
+      } else {
+        alert('❌ Ошибка при отправке. Попробуйте позже.');
+      }
+    } catch (error) {
+      console.error(error);
+      alert('⚠️ Ошибка сети. Проверьте интернет.');
+    }
+  }
+</script>
